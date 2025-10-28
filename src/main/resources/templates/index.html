@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5 text-center">
+
+    <h1 class="fw-bold mb-4">Bem-vindo à Barbearia A200</h1>
+    <p class="text-muted mb-5">Escolha seu barbeiro ou deixe que o sistema selecione para você</p>
+
+    <!-- Seção cliente -->
+    <div class="card shadow-sm p-4 mb-4" style="max-width: 600px; margin: auto;">
+        <h4 class="mb-3">Entrar na fila</h4>
+
+        <!-- Escolher barbeiro -->
+        <form th:action="@{/fila/add}" method="post" class="d-flex gap-2 mb-3">
+            <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
+            <select name="barbeiroId" class="form-select" required>
+                <option value="" disabled selected>Escolha o barbeiro</option>
+                <option th:each="b : ${barbeiros}" th:value="${b.id}" th:text="${b.nome}"></option>
+            </select>
+            <button type="submit" class="btn btn-primary">Escolher barbeiro</button>
+        </form>
+        <hr>
+        <!-- Sem preferência -->
+        <form th:action="@{/fila/sem-preferencia}" method="post" class="d-flex gap-2 mt-3 justify-content-center">
+            <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
+            <button type="submit" class="btn btn-secondary">Não tenho preferência de barbeiro</button>
+        </form>
+    </div>
+
+    <!-- Status das filas -->
+    <div class="card shadow-sm p-4 mt-4" style="max-width: 600px; margin:auto;">
+        <h4 class="mb-3">Filas dos barbeiros</h4>
+        <div th:each="b : ${barbeiros}" class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
+            <span th:text="${b.nome}"></span>
+            <span class="badge bg-primary" th:text="${#lists.size(b.fila)} + ' na fila'"></span>
+            <a th:href="@{'/fila/' + ${b.id}}" class="btn btn-outline-primary btn-sm">Ver Fila</a>
+        </div>
+        <p th:if="${#lists.isEmpty(barbeiros)}" class="text-muted text-center">Nenhum barbeiro cadastrado.</p>
+    </div>
+
+    <!-- Reiniciar Contadores (somente barbeiro) -->
+    <div class="card shadow-sm p-4 mt-4" style="max-width: 600px; margin:auto;">
+        <h5 class="mb-3 text-danger">Reiniciar Contadores (somente barbeiro)</h5>
+        <form th:action="@{/fila/reiniciar}" method="post" class="d-flex gap-2">
+            <input type="text" name="nomeBarbeiro" class="form-control" placeholder="Nome do barbeiro" required>
+            <input type="password" name="senha" class="form-control" placeholder="Senha" required>
+            <button type="submit" class="btn btn-danger">REINICIAR</button>
+        </form>
+    </div>
+
+    <!-- Seção administrativa / barbeiro -->
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <!-- Botão para gerenciar/cadastrar barbeiros -->
+        <a href="/barbeiros" class="btn btn-primary btn-lg">Gerenciar Barbeiros</a>
+
+        <!-- Botão de login do barbeiro -->
+        <a href="/barbeiro/login" class="btn btn-success btn-lg">Login do Barbeiro 💈</a>
+    </div>
+
+</div>
+</body>
+</html>

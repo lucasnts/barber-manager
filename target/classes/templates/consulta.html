@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold mb-3">🔎 Consultar posição na fila</h1>
+        <p class="text-muted">Informe seu nome e o barbeiro escolhido</p>
+    </div>
+
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+        <form th:action="@{/cliente/consulta}" method="post" class="d-flex flex-column gap-3">
+            <div>
+                <label class="form-label fw-semibold">Barbeiro</label>
+                <select class="form-select" name="barbeiroId" required>
+                    <option value="" disabled selected>Selecione um barbeiro</option>
+                    <option th:each="b : ${barbeiros}" th:value="${b.id}" th:text="${b.nome}"></option>
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label fw-semibold">Seu nome</label>
+                <input type="text" class="form-control" name="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Consultar</button>
+        </form>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/barbeiros" class="btn btn-link text-decoration-none">&larr; Voltar</a>
+    </div>
+</div>
+</body>
+</html>

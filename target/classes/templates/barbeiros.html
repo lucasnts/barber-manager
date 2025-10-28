@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5">
+
+    <h2 class="mb-4 text-center">Cadastro de Barbeiros</h2>
+
+    <!-- Formulário de cadastro -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h5 class="mb-3">Adicionar novo barbeiro</h5>
+        <form action="/barbeiros" method="post" class="d-flex gap-2">
+            <input type="text" name="nome" class="form-control" placeholder="Nome do barbeiro" required>
+            <input type="password" name="senha" class="form-control" placeholder="Senha" required>
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+    </div>
+
+    <!-- Lista de barbeiros -->
+    <div class="card shadow-sm p-4">
+        <h5 class="mb-3">Barbeiros cadastrados</h5>
+        <ul class="list-group">
+            <li class="list-group-item" th:each="b : ${barbeiros}" th:text="${b.nome}"></li>
+        </ul>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-link">&larr; Voltar para página inicial</a>
+    </div>
+
+</div>
+</body>
+</html>

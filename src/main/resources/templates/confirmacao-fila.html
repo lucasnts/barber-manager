@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5 text-center">
+    <div class="card shadow p-4">
+        <h2 class="mb-3">Olá, <span th:text="${nomeCliente}"></span>!</h2>
+        <p class="fs-5">Você foi adicionado à fila do barbeiro:</p>
+        <h1 class="display-4 text-primary fw-bold" th:text="${barbeiro.nome}"></h1>
+        <p class="fs-5">Tempo médio de espera:</p>
+        <h1 class="display-4 text-primary fw-bold"
+            th:text="${barbeiro.minutos} + ' minutos'"></h1>
+
+
+        <a href="/" class="btn btn-outline-primary mt-4">Voltar para página inicial</a>
+    </div>
+</div>
+</body>
+</html>

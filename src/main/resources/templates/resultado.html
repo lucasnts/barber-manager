@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">💈 Resultado da consulta</h1>
+    </div>
+
+    <div class="card shadow-sm p-4 mx-auto text-center" style="max-width: 500px;">
+        <div th:if="${mensagem}">
+            <p class="fs-5 text-danger" th:text="${mensagem}"></p>
+        </div>
+
+        <div th:unless="${mensagem}">
+            <h4 th:text="'Barbeiro: ' + ${barbeiro.nome}" class="fw-semibold mb-3"></h4>
+            <p class="fs-5">
+                <strong th:text="${cliente.nome}"></strong>,
+                você está na posição <strong th:text="${posicao}"></strong> de
+                <strong th:text="${total}"></strong> na fila.
+            </p>
+
+            <p th:if="${posicao == 1}" class="text-success fw-semibold mt-3">
+                ✂️ Você é o próximo! Prepare-se!
+            </p>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/cliente/consulta" class="btn btn-primary me-2">Nova consulta</a>
+        <a href="/barbeiros" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+</div>
+</body>
+</html>

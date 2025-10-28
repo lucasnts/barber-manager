@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="fragments/head :: head"></head>
+<body class="bg-light">
+<div class="container py-5">
+    <h2 class="mb-4 text-center" th:text="'Fila do barbeiro ' + ${barbeiro.nome}"></h2>
+
+    <ul class="list-group mb-4" th:if="${clientes.size() > 0}">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            th:each="c, iterStat : ${clientes}">
+            <div>
+                <span class="badge bg-secondary me-2" th:text="${iterStat.index + 1}"></span>
+                <span th:text="${c.nome}"></span>
+            </div>
+            <form th:action="@{'/fila/concluir/' + ${c.id}}" method="post" class="m-0 form-concluir">
+                <button type="submit" class="btn btn-outline-success btn-sm">Concluir</button>
+            </form>
+        </li>
+    </ul>
+
+    <p th:if="${clientes.size() == 0}" class="text-center text-muted">Nenhum cliente na fila.</p>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-link">&larr; Voltar</a>
+    </div>
+</div>
+
+<script>
+    // Adiciona prompt de senha antes de concluir
+    document.querySelectorAll('.form-concluir').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const senha = prompt("Digite a senha do barbeiro para concluir o cliente:");
+            if (!senha) return; // se cancelar, não faz nada
+
+            const inputSenha = document.createElement("input");
+            inputSenha.type = "hidden";
+            inputSenha.name = "senha";
+            inputSenha.value = senha;
+            form.appendChild(inputSenha);
+
+            form.submit(); // envia o formulário com a senha
+        });
+    });
+</script>
+</body>
+</html>
